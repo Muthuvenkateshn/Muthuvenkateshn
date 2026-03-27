@@ -1,0 +1,107 @@
+<Window x:Class="CRM.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="CRM Desktop" Height="700" Width="1000">
+    <Grid Margin="16">
+        <TabControl>
+            <TabItem Header="Employees">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Padding="12" BorderThickness="1" CornerRadius="8" BorderBrush="#DDD" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Create Employee" FontWeight="Bold" FontSize="18" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" Margin="0,0,8,0" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding EmployeeName, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Grid.Column="1" Margin="0,0,8,0" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding EmployeeEmail, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Grid.Column="2" Margin="0,0,8,0" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding EmployeeRole, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Grid.Column="3" Content="Add Employee" Padding="14,6" Command="{Binding AddEmployeeCommand}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Employees}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Clients">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Padding="12" BorderThickness="1" CornerRadius="8" BorderBrush="#DDD" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Create Client" FontWeight="Bold" FontSize="18" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Row="0" Grid.Column="0" Margin="0,0,8,8" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding ClientCompanyName, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,8,8" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding ClientContactName, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Grid.Row="0" Grid.Column="2" Margin="0,0,8,8" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding ClientContactEmail, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Grid.Row="0" Grid.Column="3" Content="Add Client" Padding="14,6" Command="{Binding AddClientCommand}"/>
+
+                                <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Height="32" VerticalContentAlignment="Center"
+                                         Text="{Binding ClientNotes, UpdateSourceTrigger=PropertyChanged}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Clients}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+                            <DataGridTextColumn Header="Company" Binding="{Binding CompanyName}" Width="*"/>
+                            <DataGridTextColumn Header="Contact" Binding="{Binding ContactName}" Width="*"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding ContactEmail}" Width="*"/>
+                            <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
